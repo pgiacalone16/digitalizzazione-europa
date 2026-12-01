@@ -1,7 +1,7 @@
 # Digital Maturity in Europe: What Explains Differences Between EU Countries?
 
 > **Project status**: in progress. Data preparation ✅ · Exploratory analysis ✅ ·
-> Target and features ✅ · Baselines ✅ · Linear models ✅ · Non-linear models ⬜ · Clustering ⬜
+> Target and features ✅ · Baselines ✅ · Linear models ✅ · Non-linear models ✅ · Clustering ⬜
 
 ## Research question
 Which structural factors (education, income, infrastructure, skills,
@@ -155,6 +155,21 @@ highest values (2025) are underestimated, as expected from regularised models.*
 is shrunk by Lasso and Elastic Net, probably because it overlaps with
 `skills_above`. These are associations, not causal effects.*
 
+### Tree-based models
+
+![Ridge vs tree-based models](outputs/figures/12_tree_predictions.png)
+
+*Out-of-fold predictions versus actual values. Random Forest and Gradient
+Boosting follow the diagonal slightly more closely than Ridge, but the
+highest values (2025) are still underestimated.*
+
+![Permutation importance](outputs/figures/13_permutation_importance.png)
+
+*Permutation importance on held-out countries (increase in RMSE when a
+variable is shuffled). The tree-based models rely mostly on 5G coverage,
+Ridge mostly on the year, skills and ICT specialists. Most error bars cross
+zero, so only a few importances are stable.*
+
 ### Model performance
 | Model | R² (country-grouped CV) | RMSE | MAE |
 |---|---|---|---|
@@ -163,15 +178,28 @@ is shrunk by Lasso and Elastic Net, probably because it overlaps with
 | Ridge | 0.69 | 0.47 | 0.38 |
 | Lasso | 0.63 | 0.52 | 0.41 |
 | Elastic Net | 0.65 | 0.50 | 0.40 |
-| Random Forest | – | – | – |
-| Gradient Boosting | – | – | – |
+| Random Forest | 0.72 | 0.45 | [...] |
+| Gradient Boosting | 0.75 | 0.42 | [...] |
 
-*Pooled out-of-fold metrics, GroupKFold(5), hyperparameters chosen by nested CV; linear models use the structural variables plus the year. Without the year: Ridge R² = 0.66, Lasso 0.58, Elastic Net 0.63.*
+*Pooled out-of-fold metrics with country-grouped cross-validation
+(GroupKFold(5)); hyperparameters chosen by nested cross-validation. All
+models use the structural variables plus the year. Differences of a few
+hundredths in R² between the regularised linear models and the tree-based
+models are within noise given the small sample (27 countries). The
+mean-by-year baseline (R² = 0.04) is the reference that every model must
+beat.*
+*Without the year as an input: Ridge R² = 0.66, Lasso 0.58, Elastic Net 0.63,
+Random Forest [...], Gradient Boosting [...].*
 
 ### Factors most associated with digitalisation
 - Preliminary evidence from the linear models: digital skills (above-basic),
   R&D spending and the time trend carry the largest and most stable
-  coefficients. Importance from tree-based models: *to be added*..
+  coefficients. Importance from tree-based models: 
+  Digital skills, ICT specialists, 5G coverage and the time trend carry the
+  largest importances, but the ranking differs between linear and tree-based
+  models and is unstable across folds. Correlated variables (skills, GDP,
+  R&D) share importance in an arbitrary way, so this ranking should not be
+  read as causal.
 - Direction and shape of the associations (partial dependence plots):
   *to be added*.
 
@@ -230,6 +258,7 @@ is shrunk by Lasso and Elastic Net, probably because it overlaps with
 │   ├── 02_models.ipynb              # target, features, validation setup
 │   └── 03_models_baseline.ipynb     # baselines and metrics
 │   └── 04_models_linear.ipynb
+│   └── 05_models_linear.ipynb
 ├── outputs/
 │   ├── figures/                     # charts saved by the notebooks
 │   └── tables/                      # result tables (CSV)
@@ -238,8 +267,7 @@ is shrunk by Lasso and Elastic Net, probably because it overlaps with
 ├── requirements.txt
 └── README.md
 ```
-Planned notebooks: `03_models_baseline.ipynb` (baseline, regularised models,
-Random Forest and validation) and `04_clustering.ipynb`.
+Planned notebooks: '06_clustering.ipynb'.
 
 ### Requirements
 - Python 3.10+

@@ -7,3 +7,7 @@ Elastic Net (nested CV),features only,0.6305,0.5141,0.418
 Ridge (nested CV),features + year,0.6874,0.4729,0.3821
 Lasso (nested CV),features + year,0.6258,0.5173,0.4127
 Elastic Net (nested CV),features + year,0.6483,0.5016,0.3997
+Random Forest (nested CV),features only,0.7054,0.459,0.3551
+Gradient Boosting (nested CV),features only,0.7042,0.46,0.3693
+Random Forest (nested CV),features + year,0.7162,0.4506,0.3462
+Gradient Boosting (nested CV),features + year,0.7529,0.4204,0.3366
